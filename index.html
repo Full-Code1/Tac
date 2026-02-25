@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Tacos El Vaquero</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <!-- PWA -->
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#b71c1c">
+
+  <!-- Estilos -->
+  <link rel="stylesheet" href="styles.css">
+
+  <!-- Fuente Google -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+  <header>
+    <h1>🌮 TACOS EL VAQUERO</h1>
+    <p>Sistema de Ventas</p>
+  </header>
+
+  <main>
+
+    <!-- PRODUCTOS -->
+    <section class="card">
+      <h2>Registrar Venta</h2>
+
+      <label>Producto:</label>
+      <select id="producto">
+        <option value="30">Taco de Tripa - $30</option>
+        <option value="20">Taco (Pastor, Chorizo, Bisteck) - $20</option>
+        <option value="35">Quesadilla Tripa - $35</option>
+        <option value="25">Quesadilla (Pastor, Chorizo, Bisteck) - $25</option>
+        <option value="85">Burrito Tripa - $85</option>
+        <option value="70">Burrito Normal - $70</option>
+        <option value="15">Agua - $15</option>
+        <option value="20">Coca - $20</option>
+      </select>
+
+      <label>Cantidad:</label>
+      <input type="number" id="cantidad" placeholder="Ej. 5">
+
+      <button class="btn-primary" onclick="agregarVenta()">Agregar Venta</button>
+      <button class="btn-cancel" onclick="cancelarUltimaVenta()">Cancelar Última Venta</button>
+
+    </section>
+
+    <!-- RESUMEN -->
+    <section class="card resumen">
+      <h2>Resumen del Día</h2>
+      <p>Total Productos Vendidos: <strong id="totalProductos">0</strong></p>
+      <p>Total Dinero: <strong>$<span id="totalDinero">0</span></strong></p>
+
+      <button class="btn-danger" onclick="nuevoDia()">Nuevo Día</button>
+      <button class="btn-secondary" onclick="descargarReporte()">Descargar Reporte</button>
+    </section>
+
+    <!-- HISTORIAL -->
+    <section class="card">
+      <h2>Historial del Día</h2>
+      <ul id="historial"></ul>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>© 2026 Tacos El Vaquero</p>
+  </footer>
+
+  <script src="script.js"></script>
+
+  <script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function() {
+    navigator.serviceWorker.register('service-worker.js')
+    .then(function(registration) {
+      console.log('Service Worker registrado correctamente');
+    })
+    .catch(function(error) {
+      console.log('Error registrando Service Worker:', error);
+    });
+  });
+}
+</script>
+
+</body>
+</html>
